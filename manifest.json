@@ -1,0 +1,45 @@
+{
+  "name": "VeriFlow Identity Verification",
+  "author": {
+    "name": "Felix Michvels",
+    "email": "felix@quackforce.com",
+    "url": "https://www.quackforce.com"
+  },
+  "defaultLocale": "en",
+  "private": true,
+  "location": {
+    "support": {
+      "ticket_sidebar": "assets/iframe.html"
+    }
+  },
+  "version": "1.0.1",
+  "frameworkVersion": "2.0",
+  "parameters": [
+    {
+      "name": "veriflow_api_url",
+      "type": "text",
+      "required": true,
+      "default": "https://demo.veriflow.com",
+      "helpText": "VeriFlow API base URL (use https://demo.veriflow.com for demo mode)"
+    },
+    {
+      "name": "veriflow_api_key",
+      "type": "text",
+      "required": false,
+      "helpText": "VeriFlow API key for authentication (optional)"
+    },
+    {
+      "name": "google_client_id",
+      "type": "text",
+      "required": true,
+      "helpText": "Google OAuth 2.0 Client ID - Required for Google Meet integration. Create at https://console.cloud.google.com"
+    },
+    {
+      "name": "google_auth_mode",
+      "type": "text",
+      "required": true,
+      "default": "full_access",
+      "helpText": "Google Auth Mode - Set to 'full_access' for OAuth integration (this field is required)"
+    }
+  ]
+}

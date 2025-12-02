@@ -1,0 +1,612 @@
+/* VeriFlow Zendesk App - True Native Zendesk Styling */
+/* This version actually looks like a native Zendesk add-on */
+
+/* CSS Custom Properties for Theme Support */
+:root {
+    /* Light theme (default) */
+    --app-bg: #ffffff;
+    --app-surface: #f8f9fa;
+    --app-text: #1a1a1a;
+    --app-text-secondary: #6b7280;
+    --app-border: #e5e7eb;
+    --app-primary: #3b82f6;
+    --app-success: #10b981;
+    --app-warning: #f59e0b;
+    --app-error: #ef4444;
+    --app-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark theme */
+body.theme-dark {
+    --app-bg: #1a1a1a;
+    --app-surface: #2d2d2d;
+    --app-text: #ffffff;
+    --app-text-secondary: #b3b3b3;
+    --app-border: #404040;
+    --app-primary: #4a9eff;
+    --app-success: #4ade80;
+    --app-warning: #fbbf24;
+    --app-error: #f87171;
+    --app-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+/* Reset to Zendesk's base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--app-text);
+    background: var(--app-bg);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.veriflow-app {
+    padding: 0;
+    max-width: 100%;
+    background: transparent;
+}
+
+/* Zendesk-style header */
+.app-header {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    padding: 16px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--app-text);
+    margin: 0;
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+/* Zendesk-style tag/badge */
+.demo-badge {
+    background: #f59e0b;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+
+/* Zendesk-style status indicator */
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #68737d;
+}
+
+.status-dot.active {
+    background: #30a64a;
+}
+
+.status-text {
+    font-size: 11px;
+    color: #68737d;
+    font-weight: 500;
+}
+
+/* Debug toggle button */
+.debug-toggle {
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--app-text-secondary);
+    margin-left: 8px;
+    transition: color 0.3s ease;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: none;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--app-text-secondary);
+    margin-left: 8px;
+    transition: color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    color: var(--app-primary);
+}
+
+.debug-toggle:hover {
+    background: var(--app-surface);
+    color: var(--app-primary);
+}
+
+/* Debug panel styling */
+.debug-panel {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    margin: 12px 0;
+    padding: 16px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.debug-panel h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--app-text);
+    margin: 0 0 12px 0;
+    transition: color 0.3s ease;
+}
+
+.debug-section {
+    margin-bottom: 16px;
+}
+
+.debug-section h5 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--app-primary);
+    margin: 0 0 8px 0;
+    transition: color 0.3s ease;
+}
+
+.debug-content {
+    background: var(--app-bg);
+    border-radius: 4px;
+    padding: 8px;
+    font-size: 11px;
+    font-family: monospace;
+    color: var(--app-text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.debug-item {
+    margin-bottom: 8px;
+    padding: 6px;
+    background: var(--app-surface);
+    border-radius: 3px;
+    border-left: 2px solid var(--app-primary);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.debug-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Zendesk-style content area */
+.app-content {
+    padding: 0;
+}
+
+/* Zendesk-style loading */
+.loading-spinner {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 24px 16px;
+    text-align: center;
+    margin-bottom: 12px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--app-border);
+    border-top: 2px solid var(--app-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 12px;
+    transition: border-color 0.3s ease;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Zendesk-style action buttons */
+.action-buttons {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 16px;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 12px;
+    box-shadow: var(--app-shadow);
+}
+
+.btn {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.btn:last-child {
+    margin-bottom: 0;
+}
+
+.btn-primary {
+    background: var(--app-primary);
+    color: white;
+    border-color: var(--app-primary);
+}
+
+.btn-primary:hover {
+    background: var(--app-primary);
+    filter: brightness(0.8);
+    border-color: var(--app-primary);
+}
+
+.btn-secondary {
+    background: var(--app-success);
+    color: white;
+    border-color: var(--app-success);
+}
+
+.btn-secondary:hover {
+    background: var(--app-success);
+    filter: brightness(0.8);
+    border-color: var(--app-success);
+}
+
+.btn-outline {
+    background: var(--app-bg);
+    color: var(--app-primary);
+    border-color: var(--app-border);
+}
+
+.btn-outline:hover {
+    background: var(--app-surface);
+    border-color: var(--app-primary);
+}
+
+/* Zendesk-style quick actions */
+.quick-actions {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quick-actions h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--app-text);
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.action-card {
+    background: var(--app-bg);
+    border: 1px solid var(--app-border);
+    border-radius: 4px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.action-card:hover {
+    background: var(--app-surface);
+    border-color: var(--app-primary);
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
+}
+
+.action-icon {
+    font-size: 16px;
+}
+
+.action-text {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--app-text);
+    transition: color 0.3s ease;
+}
+
+/* Zendesk-style verification details */
+.verification-details {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.verification-details h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--app-text);
+    line-height: 1.2;
+    transition: color 0.3s ease;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--app-border);
+    font-size: 12px;
+}
+
+.detail-item:last-child {
+    border-bottom: none;
+}
+
+.label {
+    font-weight: 500;
+    color: var(--app-text-secondary);
+    transition: color 0.3s ease;
+}
+
+.value {
+    color: var(--app-text);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.meeting-link {
+    color: var(--app-primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.meeting-link:hover {
+    text-decoration: underline;
+}
+
+/* Zendesk-style footer */
+.app-footer {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    text-align: center;
+    color: var(--app-text-secondary);
+    font-size: 11px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Zendesk-style status cards */
+.verification-status {
+    background: var(--app-surface);
+    border: 1px solid var(--app-border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--app-shadow);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.verification-status.completed {
+    border-left: 4px solid #30a64a;
+}
+
+.verification-status.in-progress {
+    border-left: 4px solid #174ea6;
+}
+
+.verification-status.pending {
+    border-left: 4px solid #f59e0b;
+}
+
+.verification-status h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2f3941;
+    line-height: 1.2;
+}
+
+.verification-status p {
+    font-size: 12px;
+    color: #68737d;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.verification-status small {
+    font-size: 11px;
+    color: #999;
+    font-style: italic;
+}
+
+/* Zendesk-style modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border: 1px solid #e9ebed;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #e9ebed;
+    background: #f8f9fa;
+}
+
+.modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #2f3941;
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    color: #68737d;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+.modal-close:hover {
+    background: #e9ebed;
+}
+
+.modal-body {
+    max-height: 60vh;
+    overflow: auto;
+    padding: 16px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    padding: 16px;
+    border-top: 1px solid #e9ebed;
+    background: #f8f9fa;
+}
+
+/* Zendesk-style checklist */
+.checklist-items {
+    margin-bottom: 16px;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 8px;
+    background: #f8f9fa;
+    border: 1px solid #e9ebed;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+}
+
+.checklist-item:hover {
+    background: #fff;
+    border-color: #174ea6;
+}
+
+.checklist-checkbox {
+    margin-right: 12px;
+    width: 16px;
+    height: 16px;
+    accent-color: #30a64a;
+}
+
+.checklist-item label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #2f3941;
+    cursor: pointer;
+    flex: 1;
+    transition: all 0.15s ease;
+}
+
+.checklist-item input[type="checkbox"]:checked + label {
+    text-decoration: line-through;
+    color: #30a64a;
+}
+
+/* Zendesk-style progress indicator */
+#checklistProgress {
+    background: #f8f9fa;
+    border: 1px solid #e9ebed;
+    border-radius: 4px;
+    padding: 8px;
+    margin-top: 8px;
+    text-align: center;
+    font-size: 11px;
+    color: #68737d;
+}
+
+/* Responsive adjustments */
+@media (max-width: 300px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .veriflow-app {
+        padding: 0;
+    }
+}

@@ -1,0 +1,57 @@
+{
+  "app": {
+    "name": "VeriFlow Identity Verification",
+    "description": "Manage identity verification sessions directly from Zendesk tickets"
+  },
+  "ui": {
+    "header": {
+      "title": "🔐 Identity Verification",
+      "status": {
+        "checking": "Checking...",
+        "pending": "Pending",
+        "active": "Active",
+        "completed": "Completed"
+      }
+    },
+    "actions": {
+      "startVerification": "⚡ Start Verification",
+      "scheduleMeeting": "📅 Schedule Meeting",
+      "viewHistory": "📋 View History",
+      "instantMeeting": "⚡ Instant Meeting",
+      "scheduleLater": "📅 Schedule Later",
+      "checkStatus": "🔍 Check Status"
+    },
+    "status": {
+      "loading": "Loading verification status...",
+      "noVerification": "No Active Verification",
+      "noVerificationDesc": "No identity verification session found for {email}",
+      "verificationCompleted": "Verification Completed",
+      "verificationInProgress": "Verification In Progress",
+      "verificationPending": "Verification Pending",
+      "sessionId": "Session ID: {id}"
+    },
+    "details": {
+      "title": "Verification Details",
+      "status": "Status:",
+      "started": "Started:",
+      "platform": "Platform:",
+      "meeting": "Meeting:",
+      "joinMeeting": "Join Meeting"
+    },
+    "notifications": {
+      "sessionCreated": "Verification session created successfully!",
+      "instantMeetingStarted": "Instant meeting started!",
+      "meetingScheduling": "Meeting scheduling feature coming soon!",
+      "verificationHistory": "Verification history feature coming soon!"
+    },
+    "errors": {
+      "initFailed": "Failed to initialize app",
+      "loadFailed": "Failed to load verification status",
+      "createSessionFailed": "Failed to create verification session",
+      "startMeetingFailed": "Failed to start instant meeting"
+    }
+  },
+  "footer": {
+    "poweredBy": "Powered by VeriFlow"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "veriflow-zendesk-app",
+  "version": "1.0.1",
+  "description": "Zendesk integration app for VeriFlow identity verification",
+  "main": "assets/app.js",
+  "scripts": {
+    "validate": "zcli apps:validate",
+    "package": "zcli apps:package",
+    "server": "zcli apps:server",
+    "build": "npm run validate && npm run package",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "zendesk",
+    "veriflow",
+    "identity-verification",
+    "support",
+    "integration"
+  ],
+  "author": "Felix Michvels <felix@quackforce.com>",
+  "license": "MIT",
+  "devDependencies": {
+    "@zendesk/zcli": "^1.0.0-beta.53"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FelixMichaels/veriflow-zendesk-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FelixMichaels/veriflow-zendesk-app/issues"
+  },
+  "homepage": "https://github.com/FelixMichaels/veriflow-zendesk-app#readme"
+}

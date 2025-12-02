@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriFlow Identity Verification</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://static.zdassets.com/zendesk_app_framework_sdk/2.0/zaf_sdk.min.js"></script>
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div class="veriflow-app">
+            <!-- Header -->
+            <div class="app-header">
+                <div class="header-left">
+                    <h2>🔐 Identity Verification</h2>
+                    <div id="demoIndicator" style="display: none;">
+                        <span class="demo-badge" title="Demo Mode: Real Zendesk integration with mock verification data">DEMO</span>
+                    </div>
+                </div>
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Checking...</span>
+                    <button class="debug-toggle" id="showDebug" onclick="window.veriflowApp && window.veriflowApp.toggleDebugPanel()" title="Show/Hide Debug Panel">
+                        🔍
+                    </button>
+                    <button class="theme-toggle" id="themeToggle" onclick="window.veriflowApp && window.veriflowApp.toggleTheme()" title="Toggle Theme">
+                        🌙
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="app-content">
+                <!-- Verification Status -->
+                <div class="verification-status" id="verificationStatus">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                        <p>Loading verification status...</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons" id="actionButtons" style="display: none;">
+                    <button class="btn btn-primary" id="startVerification" onclick="window.veriflowApp && window.veriflowApp.createVerificationSession()">
+                        ⚡ Start Verification
+                    </button>
+                    <button class="btn btn-secondary" id="scheduleMeeting" onclick="window.veriflowApp && window.veriflowApp.showScheduleMeetingModal()">
+                        📅 Schedule Meeting
+                    </button>
+                    <button class="btn btn-outline" id="viewHistory" onclick="window.veriflowApp && window.veriflowApp.showVerificationHistory()">
+                        📋 View History
+                    </button>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions" id="quickActions" style="display: none;">
+                    <h4>Quick Actions</h4>
+                    <div class="action-grid">
+                        <button class="action-card" id="instantMeeting" onclick="window.veriflowApp && window.veriflowApp.startInstantMeeting()">
+                            <span class="action-icon">⚡</span>
+                            <span class="action-text">Instant Meeting</span>
+                        </button>
+                        <button class="action-card" id="cancelMeeting" onclick="window.veriflowApp && window.veriflowApp.cancelMeeting()" style="display: none;">
+                            <span class="action-icon">❌</span>
+                            <span class="action-text">Cancel Meeting</span>
+                        </button>
+                        <button class="action-card" id="openChecklist" onclick="window.veriflowApp && window.veriflowApp.openChecklistModal()" style="display: none;">
+                            <span class="action-icon">📝</span>
+                            <span class="action-text">Open Checklist</span>
+                        </button>
+                        <div id="checklistProgress" style="display: none; grid-column: 1 / -1; text-align: center; margin-top: 8px; font-size: 12px; color: #68737d;">
+                            <span id="progressText">0 of 5 items completed</span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Checklist Modal -->
+                <div id="checklistModal" class="modal-overlay" style="display: none;">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h3>Verification Checklist</h3>
+                            <button class="modal-close" id="closeChecklist" onclick="window.veriflowApp && window.veriflowApp.closeChecklistModal()">✕</button>
+                        </div>
+                        <div class="modal-body" id="checklistContent"></div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="window.veriflowApp && window.veriflowApp.addChecklistNotes()">📝 Add Notes</button>
+                            <button class="btn btn-primary" onclick="window.veriflowApp && window.veriflowApp.completeVerification()">✅ Complete Verification</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Debug Panel (Development) -->
+                <div class="debug-panel" id="debugPanel" style="display: none;">
+                    <h4>🔍 Data Flow Debug</h4>
+                    <div class="debug-section">
+                        <h5>📥 Data PULLED from Zendesk:</h5>
+                        <div id="pulledData" class="debug-content">
+                            <p>Loading...</p>
+                        </div>
+                    </div>
+                    <div class="debug-section">
+                        <h5>📤 Data PUSHED to Zendesk:</h5>
+                        <div id="pushedData" class="debug-content">
+                            <p>No data pushed yet</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline" id="toggleDebug" onclick="window.veriflowApp && window.veriflowApp.toggleDebugPanel()">
+                        Hide Debug Panel
+                    </button>
+                </div>
+
+                <!-- Verification Details -->
+                <div class="verification-details" id="verificationDetails" style="display: none;">
+                    <h4>Verification Details</h4>
+                    <div class="detail-item">
+                        <span class="label">Status:</span>
+                        <span class="value" id="verificationStatusText">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Started:</span>
+                        <span class="value" id="verificationStartTime">-</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Platform:</span>
+                        <span class="value" id="meetingPlatform">-</span>
+                    </div>
+                    <div class="detail-item" id="meetingLinkContainer" style="display: none;">
+                        <span class="label">Meeting:</span>
+                        <a href="#" id="meetingLink" target="_blank" class="meeting-link">Join Meeting</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="app-footer">
+                <small>Powered by VeriFlow</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
