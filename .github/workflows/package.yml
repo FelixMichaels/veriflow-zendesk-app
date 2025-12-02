@@ -1,0 +1,36 @@
+name: Package Zendesk App
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install dependencies
+      run: npm install
+    
+    - name: Validate app
+      run: npm run validate
+      continue-on-error: true
+    
+    - name: Package app
+      run: ./deploy.sh
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: zendesk-app
+        path: veriflow-zendesk-app-*.zip
+
